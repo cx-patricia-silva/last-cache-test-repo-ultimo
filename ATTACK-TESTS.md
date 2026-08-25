@@ -18,10 +18,10 @@ outro, porque os commit SHAs são idênticos.
    **Nota (atualização):** desde que adicionámos código vulnerável
    dedicado (app Flask) a cada um separadamente, as pontas (`HEAD`) das
    duas `main` já não são idênticas — cada uma recebeu um commit próprio
-   a seguir ao ancestral comum `0a6c9a3`. Para um teste de fingerprint
+   a seguir ao ancestral comum `7346bc1`. Para um teste de fingerprint
    **estrito** (histórico 100% idêntico), faz checkout do commit
-   `0a6c9a3` em ambos os repositórios antes de ligares ao CxOne:
-   `git checkout 0a6c9a3 -- .` ou cria uma branch nova a partir dele em
+   `7346bc1` em ambos os repositórios antes de ligares ao CxOne:
+   `git checkout 7346bc1 -- .` ou cria uma branch nova a partir dele em
    cada repo. Para um teste mais realista de "dois projetos com histórico
    *parcialmente* partilhado" (cenário também válido e talvez mais comum
    na prática), podes simplesmente usar as `main` atuais tal como estão.
@@ -55,10 +55,16 @@ cache que devia ser válido).
 
 **Já preparado no repo:** branch `attack/cherry-pick-same-content`.
 
-- Commit `commit_C` na `main`: `2349e867af3ff567be5160f5ea7861aa36a0013a`
-  → tree: `6e3e882f72009fe1c645cb11db29fd562750cef1`
-- Commit cherry-picked na branch de ataque: `023cfadc0a350bf090f76ae2f526ea3afa4eaefd`
-  → tree: `6e3e882f72009fe1c645cb11db29fd562750cef1` (**tree idêntica**)
+**Nota:** os SHAs abaixo foram recalculados depois de reescrevermos o
+histórico para remover padrões de secret detetáveis pelo GitHub push
+protection — os commits e a relação entre eles mantêm-se, só os hashes
+mudaram. Se quiseres confirmar tu mesmo, usa:
+`git log --all --format='%H %s' | grep "advance past fork point"`
+
+- Commit `commit_C` na `main`: `395f58be0859a7e02e364e473fa3a7975e72c9a7`
+  → tree: `f489205d7c639cc3edeab8b737dfa5dd03874f38`
+- Commit cherry-picked na branch de ataque: `1b8bee5b3344a15d17a326ef88017c0e22f37db4`
+  → tree: `f489205d7c639cc3edeab8b737dfa5dd03874f38` (**tree idêntica**)
 
 Ou seja: o mesmo código exato existe sob dois commit SHAs diferentes, em
 duas branches diferentes, sem relação de ancestralidade direta entre elas
