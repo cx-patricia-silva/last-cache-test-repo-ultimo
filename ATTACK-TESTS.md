@@ -13,9 +13,18 @@ duas vezes com credenciais diferentes), o cache de um pode "vazar" para o
 outro, porque os commit SHAs são idênticos.
 
 **Como reproduzir:**
-1. Usa a pasta `tenant-b-fork/` incluída neste pacote — é uma cópia byte-a-
-   byte do histórico git de `last-cache-test-repo/` (confirma com
-   `git log --oneline` em ambos: os commit SHAs são exatamente iguais).
+1. Usa a pasta `tenant-b-fork/` incluída neste pacote — nasceu como uma
+   cópia byte-a-byte do histórico git de `last-cache-test-repo/`.
+   **Nota (atualização):** desde que adicionámos código vulnerável
+   dedicado (app Flask) a cada um separadamente, as pontas (`HEAD`) das
+   duas `main` já não são idênticas — cada uma recebeu um commit próprio
+   a seguir ao ancestral comum `0a6c9a3`. Para um teste de fingerprint
+   **estrito** (histórico 100% idêntico), faz checkout do commit
+   `0a6c9a3` em ambos os repositórios antes de ligares ao CxOne:
+   `git checkout 0a6c9a3 -- .` ou cria uma branch nova a partir dele em
+   cada repo. Para um teste mais realista de "dois projetos com histórico
+   *parcialmente* partilhado" (cenário também válido e talvez mais comum
+   na prática), podes simplesmente usar as `main` atuais tal como estão.
 2. Liga `last-cache-test-repo/` como **Projeto A / Tenant A** no CxOne e
    corre um scan na `main`.
 3. Liga `tenant-b-fork/` como **Projeto B / Tenant B** (tenant/organização
