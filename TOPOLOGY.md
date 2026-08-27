@@ -18,6 +18,25 @@ editáveis — usa isto como ponto de partida e força os cenários que quiseres
 * 261ea24                        commit inicial do projeto
 ```
 
+## Cobertura de linguagens não suportadas pelo SAST (F#, Solidity, R, Elixir)
+
+Todas as branches deste repositório (`main`, `feature/clean-fork`, `dev`,
+`staging`, `feature/rebase-me`, `attack/cherry-pick-same-content`) têm
+agora, além do seu conteúdo original, uma pasta `unsupported-langs/` com
+vulnerabilidades reais em F#, Solidity, R e Elixir — linguagens
+confirmadas como não cobertas pelo SAST tradicional e, por isso, alvo do
+motor **LAST**. Cada uma foi adicionada como um **commit novo em cima da
+ponta** de cada branch, sem alterar nenhum commit já existente — por
+isso, todas as propriedades e relações de ancestralidade descritas nas
+secções abaixo (fork points, ancestralidade válida/inválida, mesma
+tree/SHA diferente no cherry-pick, `dev` ancestral de `staging`, etc.)
+continuam válidas e foram revalidadas depois desta alteração.
+
+A única exceção deliberada é a `feature/unsupported-stack`: mantém-se
+**sem nenhum ficheiro Python**, porque o objetivo dela é simular
+divergência total de stack (main = Python/SAST vs. branch = só
+LAST-only), e não teria sentido "diluir" isso com código comum.
+
 ## Como usar cada branch
 
 | Branch | Caso(s) de teste | O que fazer |
